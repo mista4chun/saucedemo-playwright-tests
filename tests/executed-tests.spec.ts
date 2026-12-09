@@ -3,7 +3,7 @@ import { invalidLogins } from '../test-data/loginData';
 import { users } from '../test-data/users';
 import { invalidCheckoutInfo } from '../test-data/checkoutData';
 
-test('TC_SwagLabs_001 login successful: valid username and password', async ({
+test('TC_SwagLabs_001 login successful: valid username and valid password', async ({
   loginPage,
 }) => {
   await loginPage.openApplication('/');
