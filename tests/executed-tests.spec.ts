@@ -22,7 +22,7 @@ for (const data of invalidLogins) {
 }
 
 test('TC_SwagLabs_011 all products are shown', async ({ productsPage }) => {
-  await expect(productsPage.title).toHaveText('Product');
+  await expect(productsPage.title).toHaveText('Products');
   await expect(productsPage.productCards).toHaveCount(6);
 });
 
