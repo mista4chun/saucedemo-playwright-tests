@@ -75,12 +75,23 @@ Defects found during manual testing are tracked as GitHub Issues in the [manual 
 - [#1](https://github.com/mista4chun/saucedemo-qa-portfolio/issues/1) Checkout proceeds with an empty cart
 - [#2](https://github.com/mista4chun/saucedemo-qa-portfolio/issues/2) Product buttons still show "Remove" after Reset App State until the page is refreshed
 
+## CI Gate
+
+Pull requests to `main` are protected by a branch ruleset. A PR can only be merged when:
+
+- the Playwright test job passes, and
+- at least one reviewer has approved it.
+
+| Pending review and tests running | Tests failing, even with approval | All gates passed |
+|---|---|---|
+| ![Blocked](docs/images/gate-blocked.png) | ![Failed](docs/images/gate-failed.png) | ![Passed](docs/images/gate-passed.png) |
+
 ## Roadmap
 
 - [x] UI tests with the Page Object Model
 - [ ] Cross-browser runs (Firefox, WebKit)
-- [ ] API tests (Postman and Playwright)
-- [ ] CI pipeline with GitHub Actions, so tests gate every pull request
+- [x] API tests (Postman and Playwright)
+- [x] CI pipeline with GitHub Actions, so tests gate every pull request
 - [ ] Docker test environment
 
 ## Author
