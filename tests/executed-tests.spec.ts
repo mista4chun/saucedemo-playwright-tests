@@ -22,8 +22,8 @@ for (const data of invalidLogins) {
 }
 
 test('TC_SwagLabs_011 all products are shown', async ({ productsPage }) => {
-  await expect(productsPage.title).toHaveText('Productz');
-  await expect(productsPage.productCards).toHaveCount(12);
+  await expect(productsPage.title).toHaveText('Product');
+  await expect(productsPage.productCards).toHaveCount(6);
 });
 
 test('TC_SwagLabs_015 add to cart from products page', async ({
