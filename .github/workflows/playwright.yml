@@ -1,27 +1,42 @@
-name: Playwright Tests
+
+name: Playwright Tests with Docker
+
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Playwright Docker image
+        run: |
+          docker build -t sauce-demo-playwright:ci .
+
+      - name: Run Playwright tests inside Docker
+        run: |
+          mkdir -p playwright-report test-results
+
+          docker run --rm --ipc=host \
+            -v "$GITHUB_WORKSPACE/playwright-report:/app/playwright-report" \
+            -v "$GITHUB_WORKSPACE/test-results:/app/test-results" \
+            sauce-demo-playwright:ci
+
+      - name: Upload Playwright reports and test results
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-docker-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
+          if-no-files-found: ignore
+
