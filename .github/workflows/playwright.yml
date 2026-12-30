@@ -16,9 +16,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Playwright Docker image
-        run: |
-          docker build -t sauce-demo-playwright:ci .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Playwright Docker image with cache
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: sauce-demo-playwright:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Run Playwright tests inside Docker
         run: |
@@ -39,4 +48,5 @@ jobs:
             test-results/
           retention-days: 30
           if-no-files-found: ignore
+
 
