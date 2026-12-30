@@ -75,6 +75,36 @@ Defects found during manual testing are tracked as GitHub Issues in the [manual 
 - [#1](https://github.com/mista4chun/saucedemo-qa-portfolio/issues/1) Checkout proceeds with an empty cart
 - [#2](https://github.com/mista4chun/saucedemo-qa-portfolio/issues/2) Product buttons still show "Remove" after Reset App State until the page is refreshed
 
+## Running in Docker
+
+The same tests run inside a container built on the official Playwright image, so the environment is identical on every machine and in CI.
+
+```bash
+docker build -t saucedemo-tests .
+docker run --rm --ipc=host saucedemo-tests
+```
+
+To save the HTML report on your machine, mount the report folder:
+
+```bash
+docker run --rm --ipc=host -v "$(pwd)/playwright-report:/app/playwright-report" saucedemo-tests
+```
+
+**Notes**
+- The image tag in the `Dockerfile` must match the `@playwright/test` version in `package.json`, otherwise Playwright cannot find its browsers.
+- `--ipc=host` is recommended by Playwright for Chromium, which can run out of memory without it.
+- Dependencies are copied and installed before the rest of the project, so Docker's layer cache skips `npm ci` when only test code changes.
+
+## CI/CD Pipeline
+
+Every push to `main` and every pull request runs the **Playwright Tests** workflow on GitHub Actions:
+
+1. Check out the repository
+2. Build the Docker image
+3. Run the tests inside the container
+4. Upload the Playwright report and test results as artifacts, so a failed run can be investigated
+
+
 ## CI Gate
 
 Pull requests to `main` are protected by a branch ruleset. A PR can only be merged when:
@@ -92,7 +122,7 @@ Pull requests to `main` are protected by a branch ruleset. A PR can only be merg
 - [ ] Cross-browser runs (Firefox, WebKit)
 - [x] API tests (Postman and Playwright)
 - [x] CI pipeline with GitHub Actions, so tests gate every pull request
-- [ ] Docker test environment
+- [x] Docker test environment
 
 ## Author
 
